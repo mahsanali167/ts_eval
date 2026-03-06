@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_eval_sheet,ts_eval_sheet.eval_sheet,model_eval_sheet,,1,1,1,1
+access_eval_sheet_product,ts_eval_sheet.eval_sheet_product,model_eval_sheet_product,,1,1,1,1
+access_ts_sequencet,ts_eval_sheet.ts_sequence,model_ts_sequence,,1,1,1,1
+access_eval_eval_brands,ts_eval_sheet.eval_brands,model_eval_brands,,1,1,1,1
+access_eval_category,ts_eval_sheet.eval_category,model_eval_category,,1,1,1,1
+access_eval_stage,ts_eval_sheet.eval_stage,model_eval_stage,,1,1,1,1
+access_eval_revision,ts_eval_sheet.eval.revision,model_eval_revision,,1,1,1,1
+access_eval_managers,ts_eval_sheet.eval.managers,model_eval_managers,,1,1,1,1
+access_eval_projects,ts_eval_sheet.eval.projects,model_eval_project_type,,1,1,1,1
+access_client_industry,ts_eval_sheet.client.industry,model_client_industry,,1,1,1,1
+
+access_eval_sheet_assign_salesperson_wizard,access.eval.sheet.assign.salesperson.wizard,model_eval_sheet_assign_salesperson_wizard,,1,1,1,1
+access_probability_range_user,access.probability.range.user,model_eval_sheet_probability_range,base.group_user,1,1,1,1

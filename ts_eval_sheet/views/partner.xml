@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+        <!-- explicit list view definition -->
+
+        <record model="ir.ui.view" id="eval_sheet_res_partner_view_form">
+            <field name="name">eval_sheet.res.partner.form.view</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="arabic_name" placeholder="Arabic Name"/>
+                </xpath>
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="ref"/>
+                    <field name="region"/>
+                    <field name="client_business" invisible="1"/>
+                    <field name="client_business_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_sync_ref_to_contacts" model="ir.actions.server">
+            <field name="name">Sync Ref to Contacts</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_type">action</field>
+            <field name="state">code</field>
+            <field name="code">
+                for partner in records:
+                    if partner.company_type == 'company':
+                        partner._sync_ref_to_contacts()
+            </field>
+        </record>
+
+    </data>
+</odoo>

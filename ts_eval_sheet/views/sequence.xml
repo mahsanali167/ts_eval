@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="view_ts_sequence_tree" model="ir.ui.view">
+            <field name="name">ts.sequence.list</field>
+            <field name="model">ts.sequence</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="prefix"/>
+                    <field name="suffix"/>
+                    <field name="number_next"/>
+                    <field name="number_increment"/>
+                    <field name="padding"/>
+                    <field name="rev_padding"/>
+                    <field name="active"/>
+                    <field name="company_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_ts_sequence_form" model="ir.ui.view">
+            <field name="name">ts.sequence.form</field>
+            <field name="model">ts.sequence</field>
+            <field name="arch" type="xml">
+                <form string="Eval Sequence">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group string="Configuration">
+                            <field name="prefix"/>
+                            <field name="suffix"/>
+                            <field name="number_next"/>
+                            <field name="number_increment"/>
+                            <field name="padding"/>
+                            <field name="rev_padding"/>
+                            <field name="number_next_revision"/>
+                            <field name="child_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_ts_sequence_search" model="ir.ui.view">
+            <field name="name">ts.sequence.search</field>
+            <field name="model">ts.sequence</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_ts_sequence" model="ir.actions.act_window">
+            <field name="name">Eval. Sheet Sequences</field>
+            <field name="res_model">ts.sequence</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'create': False}</field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_ts_sequence" name="Eval Sequences" parent="base.next_id_5" action="action_ts_sequence"
+                  sequence="10"/>
+
+    </data>
+</odoo>

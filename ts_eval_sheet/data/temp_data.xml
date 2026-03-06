@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="client_industry_migration_action" model="ir.actions.server">
+            <field name="name">Migrate Client Industries</field>
+            <field name="model_id" ref="model_client_industry"/>
+            <field name="binding_model_id" ref="model_client_industry"/>
+            <field name="binding_type">action</field>
+            <field name="state">code</field>
+            <field name="code">model.migrate_client_industries()</field>
+        </record>
+    </data>
+</odoo>

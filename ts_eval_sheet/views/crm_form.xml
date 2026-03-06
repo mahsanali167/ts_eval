@@ -1,0 +1,79 @@
+<odoo>
+    <data>
+        <!-- Inherit CRM Stage form -->
+        <record model="ir.ui.view" id="eval_sheet_crm_stage_view_form_inhet">
+            <field name="name">eval_sheet.crm_stage.form.view</field>
+            <field name="model">crm.stage</field>
+            <field name="inherit_id" ref="crm.crm_stage_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='fold']" position="after">
+                    <field name="order_state"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- List view for CRM Leads -->
+        <record model="ir.ui.view" id="eval_sheet_crm_lead_view_tree_inherit">
+            <field name="name">eval_sheet.crm_lead.list.view</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="partner_id" invisible="1"/>
+                    <field name="contact_name" invisible="1"/>
+                    <field name="sheet_ids" widget="many2many_tags" optional="show"
+                           domain="['|',('client_name', 'in', [partner_id, contact_name]),
+                                         ('client_contact_person', 'in', [partner_id, contact_name])]"/>
+                    <field name="subject_name" optional="show"/>
+                    <field name="project" optional="show"/>
+                    <field name="scope_of_work" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Form view for CRM Leads -->
+        <record model="ir.ui.view" id="eval_sheet_crm_lead_view_form">
+            <field name="name">eval_sheet.crm_lead.form.view</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='tag_ids']" position="after">
+                    <field name="sheet_ids" widget="many2many_tags"
+                           domain="['|',('client_name', 'in', [partner_id, contact_name]),
+                                         ('client_contact_person', 'in', [partner_id, contact_name])]"/>
+                    <field name="subject_name"/>
+                    <field name="project"/>
+                    <field name="scope_of_work"/>
+                    <field name="issue_date"/>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button name="action_create_e_sheet" string="e-sheet" type="object" class="oe_highlight"
+                            title="Create e-sheet"/>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <field name="sheets_count" invisible="1"/>
+                    <button name="action_open_e_sheet" type="object" class="oe_stat_button" icon="fa-file-o"
+                            invisible="sheets_count &lt; 1">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">
+                                Eval Sheet
+                            </span>
+                        </div>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Server action to re-arrange evaluation sheets -->
+        <record id="action_account_invoice_from_list" model="ir.actions.server">
+            <field name="name">Re-arrange Evaluation Sheets</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="binding_model_id" ref="crm.model_crm_lead"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">
+                env['crm.lead'].re_arrange_eval_sheets(records)
+            </field>
+        </record>
+    </data>
+</odoo>

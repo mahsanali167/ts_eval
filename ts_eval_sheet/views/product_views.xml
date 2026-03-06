@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+        <!-- explicit list view definition -->
+
+        <record model="ir.ui.view" id="eval_sheet_product_form_view">
+            <field name="name">eval_sheet.product.form.view</field>
+            <field name="model">eval.sheet.product</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="details"/>
+                            <field name="category"/>
+                            <field name="sub_category"/>
+                            <field name="brands"/>
+                            <field name="qty"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="eval_sheet_product_tree_view">
+            <field name="name">eval_sheet.product.tree.view</field>
+            <field name="model">eval.sheet.product</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" create="1" edit="1" sample="1">
+                    <field name="product_id"/>
+                    <field name="details"/>
+                    <field name="category"/>
+                    <field name="sub_category"/>
+                    <field name="brands"/>
+                    <field name="qty"/>
+                </list>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

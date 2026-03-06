@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--RITIS-01-23-0000-000-->
+        <!--string-string-year-customer ref-evaluation no-->
+        <!--        <record id="ir_sequence_eval_sheet_ref" model="ir.sequence">-->
+        <!--            <field name="name">Eval Sheet Ref</field>-->
+        <!--            <field name="code">eval.sheet.ref</field>-->
+        <!--            <field name="prefix">RITIS-01-%(y)s-</field>-->
+        <!--            <field name="padding">3</field>-->
+        <!--            <field name="company_id" eval="False"/>-->
+        <!--        </record>-->
+    </data>
+</odoo>

@@ -1,0 +1,133 @@
+<odoo>
+    <data>
+        <!-- explicit list view definition -->
+
+        <record model="ir.ui.view" id="eval_sheet_purchase_order_view_form">
+            <field name="name">eval_sheet.purchase.order.form.view</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_ref']" position="after">
+                    <field name="e_sheets_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_purchase_order_view_tree">
+            <field name="name">eval_sheet.purchase.order.list.view</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="e_sheets_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_sale_order_view_form">
+            <field name="name">eval_sheet.sale.order.form.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="statusbar_visible">
+                        draft,sent,sale,negotiation,closing,duplicated,hold,declined,revised
+                    </attribute>
+                    <attribute name="options">{'clickable':1}</attribute>
+                    <attribute name="readonly">state not in ['draft','negotiation','closing','duplicated','hold','declined','revised']</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_sale_order_view_tree">
+            <field name="name">eval_sheet.sale.order.list.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_sale_qout_view_tree">
+            <field name="name">eval_sheet.sale.quotation.list.view</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_invoice_view_form">
+            <field name="name">eval_sheet.invoice.form.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_invoice_view_tree">
+            <field name="name">eval_sheet.invoice.list.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_date']" position="before">
+                    <field name="e_sheets_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_account_payment_view_form">
+            <field name="name">eval_sheet.account.payment.form.view</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_bank_id']" position="after">
+                    <field name="e_sheets_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_account_payment_view_tree">
+            <field name="name">eval_sheet.account.payment.list.view</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_stock_picking_view_form">
+            <field name="name">eval_sheet.stock.picking.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="eval_sheet_stock_picking_view_tree">
+            <field name="name">eval_sheet.stock.picking.list.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="e_sheets_id" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

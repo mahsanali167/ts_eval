@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record model="eval.stage" id="stage_lead1">
+        <field name="name">New</field>
+        <field name="sequence">1</field>
+    </record>
+    <record model="eval.stage" id="stage_lead2">
+        <field name="name">Revised</field>
+        <field name="fold" eval="False"/>
+        <field name="is_revised">True</field>
+        <field name="sequence">2</field>
+    </record>
+</odoo>

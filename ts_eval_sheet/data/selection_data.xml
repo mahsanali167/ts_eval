@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record model="eval.project.type" id="Rec_0">
+        <field name="name">Budgetary</field>
+    </record>
+    <record model="eval.project.type" id="Rec_01">
+        <field name="name">Bidding</field>
+    </record>
+    <record model="eval.project.type" id="Rec_02">
+        <field name="name">On_hand</field>
+    </record>
+    <record model="eval.project.type" id="Rec_03">
+        <field name="name">Awarded</field>
+    </record>
+</odoo>

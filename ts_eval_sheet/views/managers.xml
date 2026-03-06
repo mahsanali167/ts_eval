@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--LIST VIEW FOR Managers-->
+        <record id="view_eval_managers_tree" model="ir.ui.view">
+            <field name="name">view.eval.managers.list</field>
+            <field name="model">eval.managers</field>
+            <field name="arch" type="xml">
+                <list string="managers">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_eval_managers_form" model="ir.ui.view">
+            <field name="name">view.eval.managers.form</field>
+            <field name="model">eval.managers</field>
+            <field name="arch" type="xml">
+                <form string="managers">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="user_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record model="ir.actions.act_window" id="eval_managers_form_action">
+            <field name="name">Managers</field>
+            <field name="res_model">eval.managers</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menus -->
+        <menuitem id="menu_eval_managers"
+                  name="Sheet Managers"
+                  parent="crm.crm_menu_config"
+                  action="eval_managers_form_action"
+                  active="true"/>
+    </data>
+</odoo>

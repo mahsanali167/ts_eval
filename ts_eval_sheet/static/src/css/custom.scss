@@ -1,0 +1,12 @@
+
+.o_form_view .oe_inline, .o_field_widget.oe_inline > #client_arabic_name {
+    width: 100% !important; // This will override the default style
+}
+
+.un_grid_group {
+    display:block;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+
